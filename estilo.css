@@ -1,0 +1,463 @@
+:root {
+  --bg: #0f1220;
+  --bg-secondary: rgba(24, 28, 46, 0.92);
+  --bg-tertiary: rgba(35, 40, 62, 0.95);
+  --text: #f3f5ff;
+  --muted: #aab0c0;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --accent: #6c7cff;
+  --accent-hover: #8491ff;
+  --danger: #ff5d5d;
+  --taskbar-height: 56px;
+  --radius: 18px;
+}
+
+.theme-light {
+  --bg: #e9eefc;
+  --bg-secondary: rgba(255,255,255,0.88);
+  --bg-tertiary: rgba(255,255,255,0.95);
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: rgba(15,23,42,0.08);
+  --shadow: 0 15px 40px rgba(0,0,0,0.12);
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(99,102,241,0.25), transparent 30%),
+    radial-gradient(circle at top right, rgba(59,130,246,0.18), transparent 30%),
+    linear-gradient(135deg, #0f172a, #020617);
+  overflow: hidden;
+  color: var(--text);
+  transition: background 0.3s;
+}
+
+.desktop-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 18px;
+  padding: 24px;
+  width: min(520px, 100%);
+}
+
+.desktop-icon {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.desktop-icon .icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.desktop-icon .label {
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text);
+}
+
+#window-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.window {
+  pointer-events: auto;
+}
+
+.window {
+  position: absolute;
+  min-width: 320px;
+  min-height: 220px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  animation: openWindow 0.18s ease;
+  transition:
+    width 0.2s,
+    height 0.2s,
+    transform 0.2s;
+}
+
+.window.maximized {
+  border-radius: 0;
+}
+
+.window.hidden {
+  display: none;
+}
+
+.window-header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 14px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+  cursor: move;
+  user-select: none;
+}
+
+.window-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.window-controls button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.window-controls button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.window-controls .close {
+  background: rgba(255, 93, 93, 0.18);
+}
+
+.window-content {
+  height: calc(100% - 44px);
+  padding: 14px;
+  overflow: auto;
+  color: var(--text);
+}
+
+.theme-light.desktop {
+  background:
+    radial-gradient(circle at top left, rgba(99,102,241,0.15), transparent 30%),
+    radial-gradient(circle at top right, rgba(59,130,246,0.12), transparent 30%),
+    linear-gradient(135deg, #f8fafc, #dbeafe);
+}
+
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 56px;
+  background: rgba(5, 10, 30, 0.72);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+.theme-light .taskbar {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.start-button {
+  border: none;
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.start-button:hover {
+  background: var(--accent-hover);
+}
+
+#taskbar-apps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.taskbar-app {
+  border: none;
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+  gap: 15px;
+}
+
+.taskbar-app:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.taskbar-app.active {
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+}
+.clock {
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.start-menu {
+  position: absolute;
+  left: 12px;
+  bottom: calc(var(--taskbar-height) + 12px);
+  width: 220px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.start-menu.hidden {
+  display: none;
+}
+
+.menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.start-menu hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+
+/* Conteúdos de exemplo dos apps */
+.notepad-area,
+.terminal-output,
+.file-list,
+.calc-display {
+  width: 100%;
+}
+
+.notepad-area {
+  height: 100%;
+  width: 100%;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  padding: 12px;
+  outline: none;
+}
+
+.terminal-output {
+  min-height: 240px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  font-family: "Courier New", monospace;
+  white-space: pre-wrap;
+}
+
+.file-list {
+  display: grid;
+  gap: 10px;
+}
+
+.file-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.calc-display {
+  font-size: 2rem;
+  text-align: right;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+}
+
+.calc-display {
+  width: 100%;
+  height: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  overflow-x: auto;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.calc-btn {
+  height: 60px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calc-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.16);
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
+
+.calc-key-catcher {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  border: none;
+  outline: none;
+}
+
+.file-action-btn {
+  border: none;
+  background: var(--accent);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.file-action-btn:hover {
+  background: var(--accent-hover);
+}
+
+.file-upload-label {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.file-upload-label input {
+  margin-top: 4px;
+  color: var(--text);
+}
+
+@keyframes openWindow {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .desktop-icons {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .window {
+    min-width: 280px;
+    width: calc(100vw - 24px);
+    height: calc(100vh - 96px);
+  }
+
+  .taskbar {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .clock {
+    min-width: 56px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini OS Web</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <main id="desktop" class="desktop theme-dark">
+    <section class="desktop-icons" aria-label="Ícones da área de trabalho">
+      <button class="desktop-icon" data-app="notepad" type="button">
+        <span class="icon">📝</span>
+        <span class="label">Bloco de Notas</span>
+      </button>
+
+      <button class="desktop-icon" data-app="terminal" type="button">
+        <span class="icon">⌘</span>
+        <span class="label">Terminal</span>
+      </button>
+
+      <button class="desktop-icon" data-app="files" type="button">
+        <span class="icon">📁</span>
+        <span class="label">Arquivos</span>
+      </button>
+
+      <button class="desktop-icon" data-app="calculator" type="button">
+        <span class="icon">🧮</span>
+        <span class="label">Calculadora</span>
+      </button>
+    </section>
+
+    <section id="window-layer" class="window-layer" aria-label="Janelas abertas"></section>
+
+    <nav class="taskbar" aria-label="Barra de tarefas">
+      <button id="start-button" class="start-button" type="button">
+        Menu
+      </button>
+
+      <div id="taskbar-apps" class="taskbar-apps" aria-label="Aplicativos abertos"></div>
+
+      <div id="clock" class="clock" aria-label="Relógio">00:00</div>
+    </nav>
+
+    <aside id="start-menu" class="start-menu hidden" aria-label="Menu iniciar">
+      <button class="menu-item" data-app="notepad" type="button">Bloco de Notas</button>
+      <button class="menu-item" data-app="terminal" type="button">Terminal</button>
+      <button class="menu-item" data-app="files" type="button">Arquivos</button>
+      <button class="menu-item" data-app="calculator" type="button">Calculadora</button>
+
+      <hr />
+
+      <button id="theme-toggle" class="menu-item" type="button">Alternar tema</button>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
